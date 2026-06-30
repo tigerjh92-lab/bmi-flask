@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI 계산기</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "맑은 고딕", sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 360px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 18px;
+    }
+    input[type="number"]:focus { border-color: #2c3e50; }
+    .btn-group { display: flex; gap: 10px; margin-top: 4px; }
+    button {
+      flex: 1;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    .btn-calc { background: #2c3e50; color: white; }
+    .btn-reset { background: #95a5a6; color: white; }
+    .result {
+      margin-top: 24px;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      border: 2px solid;
+    }
+    .result .bmi-value {
+      font-size: 40px;
+      font-weight: bold;
+    }
+    .result .category {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+    .result .sub {
+      font-size: 12px;
+      color: #888;
+      margin-top: 8px;
+    }
+    .error {
+      margin-top: 16px;
+      color: #e74c3c;
+      background: #fdf0f0;
+      border: 1px solid #f5c6c6;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .guide {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #aaa;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BMI 계산기</h1>
+    <form method="POST">
+      <label>키 (cm)</label>
+      <input type="number" name="height" step="0.1" min="1"
+             value="{{ result.height if result else '' }}" placeholder="예: 170" required>
+
+      <label>몸무게 (kg)</label>
+      <input type="number" name="weight" step="0.1" min="1"
+             value="{{ result.weight if result else '' }}" placeholder="예: 65" required>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-calc">계산하기</button>
+        <button type="button" class="btn-reset" onclick="location.href='/'">초기화</button>
+      </div>
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <div class="result" style="border-color: {{ result.color }}; color: {{ result.color }};">
+      <div class="bmi-value">{{ result.bmi }}</div>
+      <div class="category">{{ result.category }}</div>
+      <div class="sub">BMI 지수 / 판정</div>
+    </div>
+    {% endif %}
+
+    <div class="guide">
+      저체중 &lt;18.5 &nbsp;|&nbsp; 정상 18.5~22.9<br>
+      과체중 23~24.9 &nbsp;|&nbsp; 비만 ≥25
+    </div>
+  </div>
+</body>
+</html>
